@@ -1,0 +1,76 @@
+[
+  "separate native desk",
+  "unrelated window untouched",
+  "daily layout unchanged",
+  "single instance",
+  "renamed chapter",
+  "migrate live character",
+  "no unrelated writes",
+  "direct chapter",
+  "角色",
+  "地区",
+  "世界设定",
+  "灵感",
+  "物种",
+  "物品",
+  "no extra roots",
+  "five native editors",
+  [
+    [
+      413.3359375,
+      40,
+      413.3359375,
+      800
+    ],
+    [
+      0,
+      40,
+      413.3359375,
+      380
+    ],
+    [
+      0,
+      460,
+      413.3359375,
+      380
+    ],
+    [
+      826.671875,
+      40,
+      413.3359375,
+      380
+    ],
+    [
+      826.671875,
+      460,
+      413.3359375,
+      380
+    ]
+  ],
+  "positions",
+  "switch",
+  "no overwrite",
+  "decline",
+  "遇见[[星鸦]]。",
+  "confirmed link",
+  "create from selection",
+  "red button closes separately",
+  "reopen",
+  "tab in correct group",
+  "width restored",
+  "restore geometry",
+  "daily stays neutral",
+  "highlight main",
+  "continuous lavender in main",
+  "highlight follows focus",
+  "move panel",
+  "continuous lavender in popout",
+  "compact popout only",
+  "second popout",
+  "shared edits",
+  "only daily and unrelated windows remain",
+  "restore two popouts",
+  "restored compact headers",
+  "no global layout calls",
+  "PASS"
+]

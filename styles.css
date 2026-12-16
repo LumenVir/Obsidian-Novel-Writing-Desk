@@ -1,0 +1,47 @@
+/* Use one paper color for the native tab, both curved shoulders and the editor. */
+.theme-light .workspace-tabs:has(.dwd-current) {
+  --dwd-fill: #f1edff;
+  --dwd-ink: #493584;
+  --dwd-line: #b4a0ed;
+}
+.theme-dark .workspace-tabs:has(.dwd-current) {
+  --dwd-fill: #302940;
+  --dwd-ink: #f1eaff;
+  --dwd-line: #9982d2;
+}
+.workspace-tabs:has(.dwd-current) {
+  --background-primary: var(--dwd-fill);
+  --tab-background-active: var(--dwd-fill);
+  --text-selection: color-mix(in srgb, var(--dwd-line) 45%, transparent);
+}
+.workspace-leaf-content.dwd-current > .view-header {
+  background-color: var(--dwd-fill) !important;
+}
+.workspace-tabs:has(.dwd-current) .workspace-tab-header.is-active .workspace-tab-header-inner {
+  background: transparent;
+}
+.workspace-tabs:has(.dwd-current) .workspace-tab-header.is-active .workspace-tab-header-inner-title,
+.workspace-tabs:has(.dwd-current) .workspace-tab-header.is-active .workspace-tab-header-inner-close-button {
+  color: var(--dwd-ink) !important;
+}
+.workspace-tabs:has(.dwd-current) .workspace-tab-header.is-active .workspace-tab-header-inner-title {
+  font-weight: 600;
+}
+
+/* Only macOS popouts with Obsidian's custom frame. Leave room for native controls. */
+html.dwd-popout body.mod-macos.is-frameless {
+  --titlebar-height: 0px;
+  padding-top: 0;
+}
+html.dwd-popout body.mod-macos.is-frameless .titlebar {
+  display: none;
+}
+html.dwd-popout body.mod-macos.is-frameless .workspace-tabs.mod-top > .workspace-tab-header-container {
+  -webkit-app-region: drag;
+}
+html.dwd-popout body.mod-macos.is-frameless:not(.is-fullscreen) .workspace-tabs.mod-top-left-space > .workspace-tab-header-container {
+  padding-left: 76px;
+}
+html.dwd-popout body.mod-macos.is-frameless .workspace-tab-header-container :is(.workspace-tab-header, .workspace-tab-header-new-tab, .workspace-tab-header-tab-list, .clickable-icon) {
+  -webkit-app-region: no-drag;
+}

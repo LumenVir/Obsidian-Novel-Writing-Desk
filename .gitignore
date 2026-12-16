@@ -1,0 +1,9 @@
+.sandbox/
+dist/
+.DS_Store
+试写库/
+
+# Local demo launcher and user settings
+打开试写库.command
+data.json
+.obsidian/
