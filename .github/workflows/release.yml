@@ -1,0 +1,39 @@
+name: Release
+on:
+  push:
+    tags: ['[0-9]+.[0-9]+.[0-9]+']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    if: startsWith(github.ref, 'refs/tags/')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate and package
+        shell: bash
+        run: |
+          set -euo pipefail
+          version="$GITHUB_REF_NAME"
+          [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          jq -e --arg v "$version" '.id == "destiny-writing-desk" and .version == $v' manifest.json
+          jq -e --arg v "$version" --arg min "$(jq -r .minAppVersion manifest.json)" '.[$v] == $min' versions.json
+          node --check main.js
+          mkdir -p dist/destiny-writing-desk
+          cp main.js manifest.json styles.css dist/destiny-writing-desk/
+          cd dist
+          zip -q "Destiny-Writing-Desk-$version.zip" destiny-writing-desk/*
+          unzip -t "Destiny-Writing-Desk-$version.zip"
+      - name: Publish GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" --verify-tag --generate-notes \
+            --title "Destiny Writing Desk $GITHUB_REF_NAME" \
+            --notes "$(jq -r .description manifest.json)
+
+          桌面版 Obsidian $(jq -r .minAppVersion manifest.json) 或更高版本。使用 BRAT 添加 $GITHUB_REPOSITORY，或将 Destiny-Writing-Desk-$GITHUB_REF_NAME.zip 解压到笔记库的 .obsidian/plugins/ 后启用插件。" \
+            main.js manifest.json styles.css "dist/Destiny-Writing-Desk-$GITHUB_REF_NAME.zip"
