@@ -87,7 +87,8 @@ module.exports = class WritingDesk extends Plugin {
       this.current?.classList.remove('dwd-current')
       for (const c of this.frames) c.doc.documentElement.classList.remove('dwd-popout')
     })
-    this.addRibbonIcon('book-open', '打开独立创作窗口', () => this.run(() => this.start()))
+    require('obsidian').addIcon('destiny-writing-desk-crystal', '<g fill="none" stroke="currentColor" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"><path d="M29 26H17a9 9 0 0 0-9 9v48a9 9 0 0 0 9 9h66a9 9 0 0 0 9-9V35a9 9 0 0 0-9-9H71"/><path d="M50 8 70 57 50 75 30 57Z"/></g>')
+    this.addRibbonIcon('destiny-writing-desk-crystal', '打开独立创作窗口', () => this.run(() => this.start()))
     this.addCommand({id:'open',name:'打开小说创作工作台',callback:() => this.run(() => this.start())})
     const cmd = (id,name,fn) => this.addCommand({id,name,checkCallback:checking => {
       const view = w.getActiveViewOfType(MarkdownView)
